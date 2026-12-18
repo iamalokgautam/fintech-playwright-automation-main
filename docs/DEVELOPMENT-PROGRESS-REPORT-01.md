@@ -4,7 +4,7 @@
 
 **Date:** 18 December 2026\
 **Project:** `fintech-playwright-automation`\
-**Developer:** Manish Khadka\
+**Developer:** Alok Kumar Gautam\
 **Session:** 01\
 **Status:** Initial project setup completed
 

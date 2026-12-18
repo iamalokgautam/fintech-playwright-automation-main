@@ -26,6 +26,8 @@ test('creates, reads, updates, and deletes a booking', async ({ bookingApi }) =>
     additionalneeds: 'Updated framework test booking',
   };
   let bookingId: number | undefined;
+  let operationError: unknown;
+  let operationFailed = false;
 
   try {
     const createResponse = await bookingApi.createBooking(originalBooking);
@@ -49,10 +51,27 @@ test('creates, reads, updates, and deletes a booking', async ({ bookingApi }) =>
     expect(updateResponse.status()).toBe(200);
     await expect(updateResponse.json())
       .resolves.toMatchObject({ ...updatedBooking });
-  } finally {
-    if (bookingId !== undefined) {
+  } catch (error) {
+    operationFailed = true;
+    operationError = error;
+  }
+
+  if (bookingId !== undefined) {
+    try {
       const deleteResponse = await bookingApi.deleteBooking(bookingId);
       expect([200, 201]).toContain(deleteResponse.status());
+    } catch (cleanupError) {
+      if (operationFailed) {
+        throw new AggregateError(
+          [operationError, cleanupError],
+          'Booking operation and cleanup both failed.',
+        );
+      }
+      throw cleanupError;
     }
+  }
+
+  if (operationFailed) {
+    throw operationError;
   }
 });
