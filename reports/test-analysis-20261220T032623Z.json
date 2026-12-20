@@ -1,0 +1,199 @@
+{
+  "report": {
+    "title": "Playwright Test Analysis",
+    "generatedAt": "2026-12-20T03:26:23Z",
+    "timezone": "UTC",
+    "repository": "iamalokgautam/fintech-playwright-automation-main",
+    "worktree": "typescript-fintech-test-analysis"
+  },
+  "environment": {
+    "nonProductionVerified": true,
+    "verification": [
+      "docs/SETUP-GUIDE.md identifies ParaBank as a public demo banking application.",
+      "docs/SETUP-GUIDE.md identifies Restful Booker as a practice API and states these are not real banking services.",
+      "Effective configured defaults matched the documented demo/practice hosts.",
+      "No local .env file or process-level base URL override was present."
+    ],
+    "targets": [
+      "https://parabank.parasoft.com/parabank/",
+      "https://restful-booker.herokuapp.com/"
+    ],
+    "credentialValuesIncluded": false
+  },
+  "run": {
+    "executed": true,
+    "commands": [
+      "npm ci",
+      "npm run typecheck",
+      "npx playwright test --list",
+      "npm test -- --reporter=list,json,html"
+    ],
+    "durationMs": 26770,
+    "typecheck": "passed",
+    "discoveredTests": 10,
+    "projects": [
+      "api",
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "ciFlagPresent": false,
+    "configuredRetriesForThisRun": 0,
+    "ciRetriesWhenEnabled": 2,
+    "rawArtifactsRetained": false,
+    "rawArtifactRemovalReason": "Screenshots and error-context snapshots contained account-like demo data."
+  },
+  "summary": {
+    "total": 10,
+    "passed": 4,
+    "failed": 3,
+    "skipped": 3,
+    "retryPassed": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "project": "api",
+      "scenario": "creates, reads, updates, and deletes a booking",
+      "status": "passed",
+      "retry": 0,
+      "durationMs": 2271,
+      "detail": "Lifecycle assertions passed; cleanup completed."
+    },
+    {
+      "project": "chromium",
+      "scenario": "shows the customer login form",
+      "status": "passed",
+      "retry": 0,
+      "durationMs": 7553
+    },
+    {
+      "project": "firefox",
+      "scenario": "shows the customer login form",
+      "status": "passed",
+      "retry": 0,
+      "durationMs": 7756
+    },
+    {
+      "project": "webkit",
+      "scenario": "shows the customer login form",
+      "status": "passed",
+      "retry": 0,
+      "durationMs": 6834
+    },
+    {
+      "project": "chromium",
+      "scenario": "rejects invalid credentials",
+      "status": "failed",
+      "retry": 0,
+      "durationMs": 14673,
+      "location": "tests/ui/login.spec.ts:19",
+      "assertion": "Expected #rightPanel .error to be visible; locator resolved but remained hidden until the 5000 ms timeout.",
+      "screenshotFinding": "Captured page showed an Accounts Overview with populated demo data; identifying values omitted.",
+      "verifiedFinding": "Expected login error was not visible after the invalid-login action.",
+      "possibleCauses": [
+        "A shared or already-authenticated demo-server session.",
+        "Unexpected demo-service behavior for the submitted login.",
+        "The visible feedback differs from the selector or expected state."
+      ],
+      "rootCauseConfirmed": false
+    },
+    {
+      "project": "firefox",
+      "scenario": "rejects invalid credentials",
+      "status": "failed",
+      "retry": 0,
+      "durationMs": 13834,
+      "location": "tests/ui/login.spec.ts:19",
+      "assertion": "Expected #rightPanel .error to be visible; locator resolved but remained hidden until the 5000 ms timeout.",
+      "screenshotFinding": "Captured page showed an Accounts Overview with populated demo data; identifying values omitted.",
+      "verifiedFinding": "Expected login error was not visible after the invalid-login action.",
+      "possibleCauses": [
+        "A shared or already-authenticated demo-server session.",
+        "Unexpected demo-service behavior for the submitted login.",
+        "The visible feedback differs from the selector or expected state."
+      ],
+      "rootCauseConfirmed": false
+    },
+    {
+      "project": "webkit",
+      "scenario": "rejects invalid credentials",
+      "status": "failed",
+      "retry": 0,
+      "durationMs": 10398,
+      "location": "tests/ui/login.spec.ts:19",
+      "assertion": "Expected #rightPanel .error to be visible; locator resolved but remained hidden until the 5000 ms timeout.",
+      "screenshotFinding": "Captured page showed an Accounts Overview with populated demo data; identifying values omitted.",
+      "verifiedFinding": "Expected login error was not visible after the invalid-login action.",
+      "possibleCauses": [
+        "A shared or already-authenticated demo-server session.",
+        "Unexpected demo-service behavior for the submitted login.",
+        "The visible feedback differs from the selector or expected state."
+      ],
+      "rootCauseConfirmed": false
+    },
+    {
+      "project": "chromium",
+      "scenario": "accepts configured demo credentials",
+      "status": "skipped",
+      "retry": 0,
+      "reason": "Required local credential variables were absent."
+    },
+    {
+      "project": "firefox",
+      "scenario": "accepts configured demo credentials",
+      "status": "skipped",
+      "retry": 0,
+      "reason": "Required local credential variables were absent."
+    },
+    {
+      "project": "webkit",
+      "scenario": "accepts configured demo credentials",
+      "status": "skipped",
+      "retry": 0,
+      "reason": "Required local credential variables were absent."
+    }
+  ],
+  "review": {
+    "framework": "TypeScript, Playwright Test, and Page Object Model",
+    "locatorReview": [
+      "Accessible role locators are used for page heading, login button, and registration link.",
+      "Form fields use name-attribute CSS selectors; prefer associated labels if exposed by the UI.",
+      "The structural error selector resolves to a hidden element in all failures; verify actual visible feedback before changing the locator."
+    ],
+    "synchronizationReview": [
+      "No fixed waits found.",
+      "Locator actions and expect assertions use Playwright auto-waiting.",
+      "Add explicit pre-submit and post-submit page-state assertions for the rejected-login flow."
+    ],
+    "duplicateTests": {
+      "duplicateDefinitionsFound": false,
+      "note": "The same UI scenarios execute in three browser projects by design."
+    },
+    "unnecessaryCode": {
+      "obviousDeadOrRedundantCodeFound": false,
+      "note": "The API test cleanup/error-preservation logic is coupled to the lifecycle under test."
+    }
+  },
+  "recommendations": [
+    "Reproduce rejected login in an isolated logged-out browser context and verify the actual visible rejection feedback from the current DOM.",
+    "Assert the login form before submit and assert that Accounts Overview remains absent after rejected credentials.",
+    "Do not replace visibility checks with weaker assertions or arbitrary sleeps.",
+    "Add a CI allowlist for the intended demo hosts because the API test performs create/update/delete operations.",
+    "Redact or exclude screenshots, videos, and raw DOM snapshots containing account-like data before sharing reports.",
+    "Avoid logging unfiltered authentication response bodies if they could contain credentials or tokens."
+  ],
+  "limitations": [
+    "Successful configured-credential login was skipped because local demo credential variables were unavailable.",
+    "No retry-based flakiness assessment was possible: retries were disabled in this local run.",
+    "Raw Playwright outputs were removed after analysis due to account-like data; only redacted conclusions are retained.",
+    "No source code or test cases were changed."
+  ],
+  "redaction": {
+    "credentials": "Not included.",
+    "tokens": "Not included.",
+    "customerOrAccountIdentifiers": "Not included.",
+    "balances": "Not included.",
+    "rawFailureArtifacts": "Removed after analysis."
+  }
+}
