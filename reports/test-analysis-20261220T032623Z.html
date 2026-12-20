@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Playwright Test Analysis - 2026-12-20</title>
+    <style>
+      :root { color-scheme: light; font-family: system-ui, sans-serif; color: #17212b; background: #f4f7fa; }
+      body { max-width: 1080px; margin: 0 auto; padding: 2rem; line-height: 1.55; }
+      h1, h2 { line-height: 1.2; }
+      h1 { margin-bottom: .35rem; }
+      .muted { color: #536273; }
+      .card, table { background: white; border: 1px solid #d5dee7; border-radius: 8px; }
+      .card { padding: 1rem 1.25rem; margin: 1rem 0; }
+      .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .75rem; }
+      .metric { padding: .8rem; background: white; border: 1px solid #d5dee7; border-radius: 8px; }
+      .metric strong { display: block; font-size: 1.6rem; }
+      table { width: 100%; border-collapse: collapse; overflow: hidden; }
+      th, td { padding: .65rem .75rem; border-bottom: 1px solid #e3e9ef; text-align: left; vertical-align: top; }
+      th { background: #eaf0f5; }
+      code, pre { font-family: ui-monospace, Consolas, monospace; }
+      pre { white-space: pre-wrap; background: #f0f3f6; padding: .8rem; border-radius: 6px; }
+      .fail { color: #9c2525; font-weight: 650; }
+      .pass { color: #17653a; font-weight: 650; }
+      .skip { color: #715400; font-weight: 650; }
+      footer { margin-top: 2rem; color: #536273; font-size: .9rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Playwright Test Analysis</h1>
+      <p class="muted">Repository: fintech-playwright-automation | Run started 2026-12-20 03:26:23 UTC | Generated from an isolated worktree</p>
+    </header>
+
+    <section class="card">
+      <h2>Executive summary</h2>
+      <p>The configured API and UI suites were run after verifying that the effective targets were the documented ParaBank demo and Restful Booker practice service. The API lifecycle and login-form checks passed. The invalid-login test failed in each browser because its expected error locator stayed hidden; screenshots instead showed an account overview. That observed mismatch is confirmed, but its underlying cause is not established.</p>
+      <div class="metrics" aria-label="Test outcome counts">
+        <div class="metric"><strong>10</strong>Total</div>
+        <div class="metric"><strong class="pass">4</strong>Passed</div>
+        <div class="metric"><strong class="fail">3</strong>Failed</div>
+        <div class="metric"><strong class="skip">3</strong>Skipped</div>
+        <div class="metric"><strong>0</strong>Retry-passed</div>
+        <div class="metric"><strong>0</strong>Flaky</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Scope and framework conventions</h2>
+      <ul>
+        <li>TypeScript with Playwright Test; strict TypeScript checking is enabled.</li>
+        <li>Tests are under <code>tests/</code>; reusable page/API helpers, fixtures, and generated data are under <code>src/</code>.</li>
+        <li>The UI follows a Page Object Model: <code>LoginPage</code> encapsulates navigation, inputs, and the submit action. A shared fixture constructs the page object and Restful Booker API client.</li>
+        <li>Four Playwright projects are configured: one API project and Chromium, Firefox, and WebKit UI projects. UI scenarios are intentionally repeated across the three browser projects.</li>
+        <li>Parallel execution is enabled. CI configures two retries and one worker; this local run had no CI flag and therefore used zero retries. Screenshots are configured on failure, video retained on failure, and traces on first retry.</li>
+      </ul>
+      <h3>Available npm scripts</h3>
+      <table>
+        <thead><tr><th>Script</th><th>Command / purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>test</code></td><td><code>playwright test</code> - all configured projects</td></tr>
+          <tr><td><code>test:headed</code></td><td>Run with visible browsers</td></tr>
+          <tr><td><code>test:ui</code></td><td>Open Playwright UI mode</td></tr>
+          <tr><td><code>test:debug</code></td><td>Run Playwright debugger</td></tr>
+          <tr><td><code>test:api</code></td><td>Run the API project only</td></tr>
+          <tr><td><code>test:chromium</code></td><td>Run UI tests in Chromium only</td></tr>
+          <tr><td><code>report</code></td><td>Open Playwright's default HTML report</td></tr>
+          <tr><td><code>typecheck</code></td><td><code>tsc --noEmit</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Target safety and execution</h2>
+      <p><strong>Non-production verification:</strong> <code>docs/SETUP-GUIDE.md</code> explicitly describes ParaBank as a public demo banking application and Restful Booker as a practice API, and says these are not real banking services. The effective defaults were the documented hosts <code>parabank.parasoft.com</code> and <code>restful-booker.herokuapp.com</code>. No local <code>.env</code> file or process-level base-URL override was present. The API test creates, reads, updates, and deletes generated demo booking data.</p>
+      <p><strong>Commands:</strong> <code>npm ci</code>; <code>npm run typecheck</code>; <code>npx playwright test --list</code>; then the full suite using <code>npm test -- --reporter=list,json,html</code> with a reports-local output directory.</p>
+      <p>TypeScript type-check passed. Playwright discovered 10 test instances across two spec files and finished in about 26.8 seconds. No test failure was retried. The three configured-credential login cases were skipped because the required local demo credential variables were absent.</p>
+    </section>
+
+    <section>
+      <h2>Test results</h2>
+      <table>
+        <thead><tr><th>Project</th><th>Scenario</th><th>Result</th><th>Evidence</th></tr></thead>
+        <tbody>
+          <tr><td>API</td><td>Create, read, update, and delete a booking</td><td class="pass">Passed</td><td>Lifecycle assertions and cleanup completed.</td></tr>
+          <tr><td>Chromium</td><td>Shows the customer login form</td><td class="pass">Passed</td><td>Heading, login button, and registration link visible.</td></tr>
+          <tr><td>Firefox</td><td>Shows the customer login form</td><td class="pass">Passed</td><td>Heading, login button, and registration link visible.</td></tr>
+          <tr><td>WebKit</td><td>Shows the customer login form</td><td class="pass">Passed</td><td>Heading, login button, and registration link visible.</td></tr>
+          <tr><td>Chromium</td><td>Rejects invalid credentials</td><td class="fail">Failed</td><td>Expected error locator remained hidden through the 5-second assertion timeout.</td></tr>
+          <tr><td>Firefox</td><td>Rejects invalid credentials</td><td class="fail">Failed</td><td>Expected error locator remained hidden through the 5-second assertion timeout.</td></tr>
+          <tr><td>WebKit</td><td>Rejects invalid credentials</td><td class="fail">Failed</td><td>Expected error locator remained hidden through the 5-second assertion timeout.</td></tr>
+          <tr><td>Chromium</td><td>Accepts configured demo credentials</td><td class="skip">Skipped</td><td>Required credential variables were not configured.</td></tr>
+          <tr><td>Firefox</td><td>Accepts configured demo credentials</td><td class="skip">Skipped</td><td>Required credential variables were not configured.</td></tr>
+          <tr><td>WebKit</td><td>Accepts configured demo credentials</td><td class="skip">Skipped</td><td>Required credential variables were not configured.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Retry-passed / flaky accounting:</strong> zero retry-passed tests and zero flaky tests. The local configuration had retries disabled, so the three invalid-login failures are repeatable observations across browser engines in this run, not retry evidence of flakiness.</p>
+    </section>
+
+    <section>
+      <h2>Failure detail and root-cause assessment</h2>
+      <div class="card">
+        <p><strong>Failures:</strong> <code>tests/ui/login.spec.ts:15-19</code>, one instance per browser project. The failing assertion is <code>expect(loginPage.errorMessage).toBeVisible()</code> for <code>#rightPanel .error</code>. Playwright repeatedly resolved the node but reported it hidden, then timed out after 5 seconds.</p>
+        <p><strong>Screenshot and DOM evidence:</strong> all three failure screenshots showed an Accounts Overview page with populated demo account data rather than a visible login error. The error-context snapshots likewise recorded the account overview and a hidden generic error paragraph. Account names, numbers, balances, and raw screenshots/logs are deliberately omitted from these reports.</p>
+        <p><strong>Verified finding:</strong> after the invalid-login action, the expected error locator was not visible, and the captured page state was an account overview. This explains the assertion failure.</p>
+        <p><strong>Unverified root causes:</strong> an already-authenticated/shared demo-server session, unexpected demo-service login behavior, or a mismatch between the actual visible feedback and the current locator are possibilities. The available evidence does not establish which is responsible and does not prove a defect in the application or test selector by itself.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Locator, synchronization, and test-design review</h2>
+      <ul>
+        <li>Positive page checks use accessible role locators for headings, buttons, and links, which is a good fit for UI assertions.</li>
+        <li>Username/password fields use CSS name attributes; these are serviceable if stable, but label-based locators would be preferable if the live form exposes associated labels.</li>
+        <li>The error locator uses a structural CSS selector and resolved to a hidden node in each failure. Verify the actual rendered feedback and use its accessible role or stable text/attribute; do not make a hidden node pass by weakening the visibility assertion.</li>
+        <li>No fixed sleeps were found. Playwright's locator actions and web-first assertions provide synchronization. Add explicit state assertions around the submit action (login form present before submit; no authenticated overview after rejected credentials) to make the scenario diagnostic.</li>
+        <li>No duplicate test definitions were found. The repeated UI scenarios are expected cross-browser runs; the API test is separate.</li>
+        <li>No clearly dead source files or unnecessary repeated test bodies were identified in this small starter suite. The API test's cleanup/error-preservation flow is coupled to its create/update/delete lifecycle.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Recommended fixes and follow-up</h2>
+      <ol>
+        <li>Reproduce the invalid-login scenario in a fresh browser context and confirm the pre-submit page is logged out. After submitting, assert the account overview remains absent and assert the live, visible rejection message using a locator verified against the current DOM.</li>
+        <li>Inspect the demo application's response/navigation for the invalid login and determine whether the account overview is served by shared demo state or whether the application accepts the submitted data. Keep that conclusion separate from this test failure until verified.</li>
+        <li>Keep the current web-first assertion style; do not add arbitrary waits. If a navigation is expected, assert the relevant URL or page state explicitly.</li>
+        <li>Guard CI execution with an allowlist for the intended demo hosts, because the default API test performs writes. Keep generated data synthetic and cleanup verifiable.</li>
+        <li>Failure artifacts contained bank-like demo account information. Review whether HTML reports, screenshots, and videos should be retained for this public demo; redact or exclude sensitive-looking page data before sharing artifacts. Authentication error handling should also avoid logging unfiltered response bodies if they can contain credentials or tokens.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Execution limitations</h2>
+      <ul>
+        <li>The successful-login scenario was not exercised because no local demo login credentials were configured.</li>
+        <li>This run used zero retries; therefore no retry-passed outcomes or trace-on-first-retry traces exist.</li>
+        <li>Raw Playwright HTML, JSON, screenshots, videos, and error-context files were removed after review because the artifacts contained account-like demo data. This report contains only redacted summaries; no credentials, tokens, account identifiers, or balances are reproduced.</li>
+        <li>No source code or test cases were modified. Only the two requested reports are retained under <code>reports/</code>.</li>
+      </ul>
+    </section>
+
+    <footer>Detailed machine-readable counterpart: <code>test-analysis-20261220T032623Z.json</code>.</footer>
+  </body>
+</html>
