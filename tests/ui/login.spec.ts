@@ -12,28 +12,11 @@ test.describe('ParaBank login', () => {
     await expect(page.getByRole('link', { name: 'Register' })).toBeVisible();
   });
 
-  test('shows an error when the login request is rejected', async ({
-    loginPage,
-    page,
-  }) => {
-    await page.route('**/login.htm*', async (route) => {
-      if (route.request().method() !== 'POST') {
-        await route.continue();
-        return;
-      }
-
-      await route.fulfill({
-        status: 200,
-        contentType: 'text/html',
-        body: '<!doctype html><html><body><div id="rightPanel"><p class="error">Invalid credentials</p></div></body></html>',
-      });
-    });
-
+  test('rejects invalid credentials', async ({ loginPage }) => {
     await loginPage.goto();
     await loginPage.login('invalid-playwright-user', 'invalid-password');
 
     await expect(loginPage.errorMessage).toBeVisible();
-    await expect(loginPage.errorMessage).toHaveText('Invalid credentials');
   });
 
   test('accepts configured demo credentials', async ({ loginPage, page }) => {

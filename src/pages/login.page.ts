@@ -10,7 +10,10 @@ export class LoginPage {
     this.usernameInput = page.locator('input[name="username"]');
     this.passwordInput = page.locator('input[name="password"]');
     this.loginButton = page.getByRole('button', { name: 'Log In' });
-    this.errorMessage = page.locator('#rightPanel .error');
+    this.errorMessage = page.getByText(
+      'The username and password could not be verified.',
+      { exact: true },
+    );
   }
 
   async goto(): Promise<void> {
